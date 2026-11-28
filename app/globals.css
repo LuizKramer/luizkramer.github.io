@@ -350,6 +350,7 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 .card-graphic {
   position: relative;
   display: grid;
+  aspect-ratio: 2.4;
   min-block-size: 125px;
   place-items: center;
   padding: 24px 40px 24px 20px;
@@ -359,7 +360,7 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
   background-image: radial-gradient(#ffffff22 1px, transparent 1px), linear-gradient(85deg, var(--blue-surface), var(--blue-raised));
   background-size: 17px 17px, auto;
 }
-.featured-grid .card-graphic { aspect-ratio: 2.4; min-block-size: 156px; }
+.featured-grid .card-graphic { min-block-size: 156px; }
 .card-cover {
   position: absolute;
   inset: 0;
@@ -523,7 +524,7 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 .flow-detail p { margin-block: 5px 8px; max-width: 72ch; color: var(--muted); font-size: .94rem; }
 .flow-tech { color: var(--accent-strong); font: .76rem/1.5 var(--mono); }
 .flow-note { margin-block-start: 13px; color: var(--muted); font-size: .86rem; }
-.decision-grid, .resources, .project-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.decision-grid, .resources { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
 .decision {
   padding: 17px 18px;
   border: 1px solid var(--line);
@@ -541,9 +542,20 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
   font-size: .95rem;
 }
 .resource-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.project-gallery figure { overflow: hidden; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); }
+.project-gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+.gallery-image-link { display: block; grid-column: span 2; border-radius: 11px; }
+.gallery-image-link[data-portrait="true"] { grid-column: span 1; }
+.gallery-image-link[data-portrait="true"] + .gallery-image-link[data-portrait="false"]:last-child { grid-column: 1 / -1; }
+.project-gallery figure { overflow: hidden; height: 100%; border: 1px solid var(--line); border-radius: inherit; background: var(--surface); }
 .project-gallery img { inline-size: 100%; }
-.project-gallery figcaption { padding: 10px 14px; color: var(--muted); font-size: .85rem; }
+.gallery-image-link[data-portrait="true"] img { aspect-ratio: 9 / 16; object-fit: contain; background: var(--bg); }
+.project-gallery figcaption { padding: 11px 14px; border-block-start: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+.gallery-open { display: inline-flex; align-items: center; gap: 5px; color: var(--blue-signal); font-size: .78rem; }
+.project-gallery figcaption p + .gallery-open { margin-block-start: 5px; }
+.gallery-image-link:hover figure { border-color: var(--blue-edge); }
+.gallery-image-link:hover .gallery-open { text-decoration: underline; text-underline-offset: 3px; }
+.project-origin { max-inline-size: 72ch; color: var(--muted); }
+.project-origin + .decision-grid { margin-block-start: 16px; }
 .decision .context-period { display: block; margin-block-end: 7px; }
 .resource-links svg { flex: 0 0 auto; }
 
@@ -580,6 +592,8 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
   .hero h1 { font-size: clamp(2.7rem, 7.2vw, 5rem); }
   .about-topic { grid-template-columns: 1fr; gap: 5px; }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gallery-image-link { grid-column: span 1; }
 }
 
 @media (max-width: 650px) {
@@ -598,7 +612,8 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
   .section { padding-block: 50px; }
   .about-grid { grid-template-columns: 1fr; grid-template-areas: "heading" "portrait" "details"; row-gap: 18px; }
   .about-portrait { width: min(100%, 400px); }
-  .project-grid, .featured-grid, .project-overview, .decision-grid, .resources, .project-gallery { grid-template-columns: 1fr; }
+  .project-grid, .featured-grid, .project-overview, .decision-grid, .resources { grid-template-columns: 1fr; }
+  .gallery-image-link[data-portrait="false"] { grid-column: 1 / -1; }
   .flow-steps { flex-direction: column; }
   .flow-node button { min-block-size: 49px; flex-direction: row; justify-content: flex-start; gap: 10px; padding: 9px 13px; text-align: start; }
   .flow-node svg { inline-size: 20px; block-size: 20px; flex: 0 0 auto; }

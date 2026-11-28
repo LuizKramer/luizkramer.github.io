@@ -126,10 +126,15 @@ export async function ProjectPage({ locale, params }: { locale: Locale; params: 
             <h2 id="gallery">{t.gallery}</h2>
             <div className="project-gallery">
               {project.images.map((image) => (
-                <figure key={image.src}>
-                  <Image src={image.src} width={image.width} height={image.height} alt={image.alt[locale]} />
-                  {image.caption && <figcaption>{image.caption[locale]}</figcaption>}
-                </figure>
+                <a className="gallery-image-link" href={image.src} target="_blank" rel="noreferrer" data-portrait={image.height > image.width} key={image.src}>
+                  <figure>
+                    <Image src={image.src} width={image.width} height={image.height} alt={image.alt[locale]} />
+                    <figcaption>
+                      {image.caption && <p>{image.caption[locale]}</p>}
+                      <span className="gallery-open">{t.openImage} <ArrowUpRight size={14} aria-hidden="true" /></span>
+                    </figcaption>
+                  </figure>
+                </a>
               ))}
             </div>
           </section>
@@ -148,18 +153,21 @@ export async function ProjectPage({ locale, params }: { locale: Locale; params: 
             </section>
           ) : null}
         </div>
-        {milestones.length > 0 && (
+        {(item.origin || milestones.length > 0) && (
           <section className="project-section" aria-labelledby="project-context">
             <h2 id="project-context">{t.projectContext}</h2>
-            <ul className="decision-grid">
-              {milestones.map((milestone) => (
-                <li className="decision" key={milestone.id}>
-                  <span className="overline context-period">{milestoneTypeNames[locale][milestone.type]} · {formatPeriod(milestone, locale)}</span>
-                  <h3>{milestone.copy[locale].title}</h3>
-                  <p>{milestone.copy[locale].context}</p>
-                </li>
-              ))}
-            </ul>
+            {item.origin && <p className="project-origin">{item.origin}</p>}
+            {milestones.length > 0 && (
+              <ul className="decision-grid">
+                {milestones.map((milestone) => (
+                  <li className="decision" key={milestone.id}>
+                    <span className="overline context-period">{milestoneTypeNames[locale][milestone.type]} · {formatPeriod(milestone, locale)}</span>
+                    <h3>{milestone.copy[locale].title}</h3>
+                    <p>{milestone.copy[locale].context}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
           </section>
         )}
       </div>

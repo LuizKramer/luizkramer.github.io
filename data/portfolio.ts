@@ -27,6 +27,7 @@ export type ProjectCopy = {
   solution: string;
   contribution: string;
   contributionSummary?: string;
+  origin?: string;
   result: string;
   resultLabel: string;
   decisions: { title: string; text: string }[];
@@ -43,7 +44,7 @@ export type Project = {
   areas: Area[];
   featured?: boolean;
   links?: { href: string; label: Localized<string> }[];
-  cover?: ProjectImage;
+  cover?: ProjectImage & { objectPosition?: string };
   images?: (ProjectImage & { caption?: Localized<string> })[];
   copy: Localized<ProjectCopy>;
 };

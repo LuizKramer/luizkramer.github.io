@@ -8,7 +8,7 @@ import { AreaIcon } from "./AreaIcon";
 export function ProjectCard({ project, locale, featured = false }: { project: Project; locale: Locale; featured?: boolean }) {
   const item = project.copy[locale];
   const t = copy[locale];
-  const cover = featured ? project.cover : undefined;
+  const { cover } = project;
   const nodes = item.diagram?.steps.map(({ area }) => area) ?? project.areas;
 
   return (
@@ -16,7 +16,14 @@ export function ProjectCard({ project, locale, featured = false }: { project: Pr
       <Link className="project-card-link" href={projectPaths(project)[locale]}>
         <div className="card-graphic">
           {cover ? (
-            <Image className="card-cover" src={cover.src} width={cover.width} height={cover.height} alt={cover.alt[locale]} />
+            <Image
+              className="card-cover"
+              src={cover.src}
+              width={cover.width}
+              height={cover.height}
+              alt={cover.alt[locale]}
+              style={{ objectPosition: cover.objectPosition }}
+            />
           ) : (
             <div className="card-circuit" aria-hidden="true">
               {nodes.map((area, index) => <span className="card-node" key={index}><AreaIcon area={area} size={22} /></span>)}

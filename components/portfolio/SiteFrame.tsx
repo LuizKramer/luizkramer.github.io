@@ -22,8 +22,8 @@ export function SiteFrame({ children, locale, paths }: { children: ReactNode; lo
             <span>Luiz Kramer</span>
           </Link>
           <nav className="main-nav" aria-label={t.navigation}>
-            <Link href={catalogPaths[locale]}>{t.projects}</Link>
             <a href={`${homePaths[locale]}#sobre`}>{t.about}</a>
+            <Link href={catalogPaths[locale]}>{t.projects}</Link>
             <a href={`${homePaths[locale]}#contato`}>{t.contact}</a>
           </nav>
           <a className="language" href={paths[other]} lang={htmlLanguages[other]} hrefLang={htmlLanguages[other]} aria-label={t.switchLanguage}>

@@ -15,9 +15,26 @@ const combustionBoardPhoto = {
   alt: { pt: "Placa de aquisição fabricada com componentes montados e a identificação de roteamento de Luiz Kramer", en: "Fabricated acquisition board with assembled components and Luiz Kramer credited for board routing" },
 };
 
+const cmeiRegistrationForm = {
+  src: "/projects/reserva-cmei/formulario-reserva.png", width: 2557, height: 891,
+  alt: { pt: "Formulário Reserva CMEI no portal da Prefeitura de Pato Branco", en: "CMEI application form on the Pato Branco City Hall portal" },
+};
+
+const seedingControllerRender = {
+  src: "/projects/real-world-agronomy/placa-de-controle.png", width: 869, height: 780,
+  alt: { pt: "Modelo da placa de controle com microcontrolador, conectores e saídas PWM", en: "Control board rendering showing the microcontroller, connectors and PWM outputs" },
+};
+
+const roboticsClassPhoto = {
+  src: "/projects/robotica-educacional/aula-de-robotica.png", width: 423, height: 517,
+  alt: { pt: "Luiz Kramer ministrando uma aula de robótica ao lado de uma projeção", en: "Luiz Kramer teaching a robotics class beside a projected screen" },
+};
+
 export const projects: readonly Project[] = [
   {
     id: "piscicultura",
+    group: "professional",
+    period: "2025–2026",
     slug: { pt: "plataforma-iot-piscicultura", en: "aquaculture-iot-platform" },
     featured: true,
     cover: aquacultureDashboard,
@@ -55,8 +72,8 @@ export const projects: readonly Project[] = [
         summary: "A General System acompanha as instalações em um painel central, e os produtores monitoram a água e controlam os equipamentos pelo celular.",
         problem: "Quem opera vários tanques precisa acompanhar a qualidade da água e agir diante de mudanças, mesmo quando está longe dos equipamentos.",
         solution: "Desenvolvemos na Noctua uma plataforma que atualiza as leituras de oxigênio dissolvido e temperatura a cada minuto. O produtor acompanha os tanques pelo aplicativo, configura a automação dos aeradores e pode operar os equipamentos manualmente, programar temporizadores e gerenciar o arraçoamento.",
-        contribution: "Liderei o projeto do orçamento à implementação. Defini a arquitetura, coordenei a equipe e concentrei meu trabalho técnico no firmware, incluindo o desenvolvimento das bibliotecas de comunicação LoRa. Fiz correções e propus melhorias no hardware. Também defini a arquitetura inicial na AWS e comecei a implementá-la. Hoje, outras pessoas da equipe mantêm essa infraestrutura.",
-        contributionSummary: "Coordenei a equipe e desenvolvi as bibliotecas de comunicação LoRa.",
+        contribution: "Gerenciei o projeto e coordenei a equipe da Noctua do levantamento de requisitos à entrega. Defini a arquitetura do sistema e concentrei meu trabalho técnico no firmware, incluindo o desenvolvimento das bibliotecas de comunicação LoRa. Fiz correções e propus melhorias no hardware. Também defini a arquitetura inicial na AWS e comecei a implementá-la. Hoje, outras pessoas da equipe mantêm essa infraestrutura.",
+        contributionSummary: "Gerenciei o projeto, coordenei a equipe e desenvolvi as bibliotecas LoRa.",
         origin: "No fim de 2024, um professor me procurou sobre uma empresa de Francisco Beltrão que precisava de um sistema com LoRa. Eu já tinha usado essa tecnologia na telemetria da equipe Pato a Jato. No início de 2025, o dono da General System entrou em contato comigo. Preparei o orçamento e fechamos o projeto de piscicultura. Foi nesse contexto que nasceu a Noctua. Depois da primeira entrega, desenvolvemos o painel de monitoramento da General System, que a equipe continua mantendo.",
         resultLabel: "Mais de 180 tanques monitorados",
         result: "A plataforma monitora mais de 180 tanques no Brasil.",
@@ -67,12 +84,14 @@ export const projects: readonly Project[] = [
           { title: "Automação e controle para o produtor", text: "A automação aciona os aeradores conforme a oxigenação da água. O produtor pode acompanhar as leituras no aplicativo, acionar os equipamentos manualmente, configurar temporizadores e gerenciar o arraçoamento." },
           { title: "Alarmes e histórico de ocorrências", text: "O sistema emite alarmes de oxigênio baixo e queda de energia. O histórico ajuda a investigar essas ocorrências, inclusive quando a causa é externa, como um temporal ou um cabo danificado." },
         ],
-        diagram: { steps: [
-          { area: "hardware", label: "Dispositivos", detail: "Sensores acompanham condições como oxigênio dissolvido e temperatura. Os dispositivos em campo também se conectam a equipamentos como aeradores e alimentadores.", tech: "Sensores · Eletrônica embarcada" },
-          { area: "firmware", label: "Gateway", detail: "O gateway agrega as mensagens dos dispositivos e as encaminha para a nuvem. LoRa cobre o enlace em campo e MQTT transporta as mensagens pela internet.", tech: "LoRa · MQTT", connection: "LoRa" },
-          { area: "cloud", label: "AWS", detail: "O AWS IoT Core recebe as mensagens, o Lambda processa eventos e o DynamoDB guarda os registros que alimentam o painel.", tech: "IoT Core · Lambda · DynamoDB", connection: "MQTT" },
-          { area: "web", label: "Dashboard e app", detail: "A General System acompanha a rede e os alarmes no painel central. O produtor consulta as leituras de cada tanque e controla os equipamentos pela interface web ou pelo app.", tech: "Web: Next.js · React · Amplify", connection: "Dados da plataforma" },
-        ], note: "O diagrama segue o caminho das leituras. A plataforma também permite enviar comandos aos equipamentos em campo." },
+        diagram: {
+          steps: [
+            { area: "hardware", label: "Dispositivos", detail: "Sensores acompanham condições como oxigênio dissolvido e temperatura. Os dispositivos em campo também se conectam a equipamentos como aeradores e alimentadores.", tech: "Sensores · Eletrônica embarcada" },
+            { area: "firmware", label: "Gateway", detail: "O gateway agrega as mensagens dos dispositivos e as encaminha para a nuvem. LoRa cobre o enlace em campo e MQTT transporta as mensagens pela internet.", tech: "LoRa · MQTT", connection: "LoRa" },
+            { area: "cloud", label: "AWS", detail: "O AWS IoT Core recebe as mensagens, o Lambda processa eventos e o DynamoDB guarda os registros que alimentam o painel.", tech: "IoT Core · Lambda · DynamoDB", connection: "MQTT" },
+            { area: "web", label: "Dashboard e app", detail: "A General System acompanha a rede e os alarmes no painel central. O produtor consulta as leituras de cada tanque e controla os equipamentos pela interface web ou pelo app.", tech: "Web: Next.js · React · Amplify", connection: "Dados da plataforma" },
+          ], note: "O diagrama segue o caminho das leituras. A plataforma também permite enviar comandos aos equipamentos em campo."
+        },
       },
       en: {
         title: "Aquaculture IoT platform",
@@ -80,8 +99,8 @@ export const projects: readonly Project[] = [
         summary: "General System tracks installations in a central dashboard, and producers monitor water quality and control pond equipment from their phones.",
         problem: "Operators responsible for several ponds need to track water quality and respond to changes, even when they are away from the equipment.",
         solution: "At Noctua, we built a platform that updates dissolved oxygen and temperature readings every minute. Producers can monitor their ponds in the app, set up aerator automation, operate equipment manually, set timers and manage feeding.",
-        contribution: "I led the project from the proposal through implementation. I defined the architecture, coordinated the team and focused my technical work on firmware, including developing the LoRa communication libraries. I made hardware fixes and proposed improvements. I also designed the initial AWS architecture and began implementing it. Other team members now maintain that infrastructure.",
-        contributionSummary: "I led the team and developed the LoRa communication libraries.",
+        contribution: "I managed the project and led the Noctua team from requirements gathering through delivery. I designed the system architecture and focused my technical work on firmware, including developing the LoRa communication libraries. I made hardware fixes and proposed improvements. I also designed the initial AWS architecture and began implementing it. Other team members now maintain that infrastructure.",
+        contributionSummary: "I managed the project, led the team and developed the LoRa libraries.",
         origin: "In late 2024, a professor told me about a company in Francisco Beltrão that needed a system using LoRa. I had already used the technology for telemetry on the Pato a Jato team. In early 2025, the owner of General System got in touch. I prepared the quote and we agreed to move ahead with the aquaculture project. That project set the stage for the founding of Noctua. After the initial delivery, we developed General System’s monitoring dashboard, which the team still maintains.",
         resultLabel: "More than 180 ponds monitored",
         result: "The platform monitors more than 180 ponds in Brazil.",
@@ -92,17 +111,262 @@ export const projects: readonly Project[] = [
           { title: "Automation and controls for producers", text: "Automation runs the aerators based on dissolved oxygen levels. Producers can check readings in the app, operate equipment manually, set timers and manage feeding." },
           { title: "Alarms and event history", text: "The system raises alarms for low oxygen and power outages. Event history helps investigate what happened, including external causes such as storms or damaged cables." },
         ],
-        diagram: { steps: [
-          { area: "hardware", label: "Devices", detail: "Sensors track conditions such as dissolved oxygen and temperature. Field devices also connect to equipment such as aerators and feeders.", tech: "Sensors · Embedded electronics" },
-          { area: "firmware", label: "Gateway", detail: "The gateway aggregates device messages and relays them to the cloud. LoRa handles the field link and MQTT carries messages over the internet.", tech: "LoRa · MQTT", connection: "LoRa" },
-          { area: "cloud", label: "AWS", detail: "AWS IoT Core receives messages, Lambda processes events and DynamoDB stores the records that feed the dashboard.", tech: "IoT Core · Lambda · DynamoDB", connection: "MQTT" },
-          { area: "web", label: "Dashboard and app", detail: "General System tracks the network and alarms in the central dashboard. Producers review readings for each pond and control equipment through the web interface or app.", tech: "Web: Next.js · React · Amplify", connection: "Platform data" },
-        ], note: "The diagram follows the readings. The platform can also send commands to field equipment." },
+        diagram: {
+          steps: [
+            { area: "hardware", label: "Devices", detail: "Sensors track conditions such as dissolved oxygen and temperature. Field devices also connect to equipment such as aerators and feeders.", tech: "Sensors · Embedded electronics" },
+            { area: "firmware", label: "Gateway", detail: "The gateway aggregates device messages and relays them to the cloud. LoRa handles the field link and MQTT carries messages over the internet.", tech: "LoRa · MQTT", connection: "LoRa" },
+            { area: "cloud", label: "AWS", detail: "AWS IoT Core receives messages, Lambda processes events and DynamoDB stores the records that feed the dashboard.", tech: "IoT Core · Lambda · DynamoDB", connection: "MQTT" },
+            { area: "web", label: "Dashboard and app", detail: "General System tracks the network and alarms in the central dashboard. Producers review readings for each pond and control equipment through the web interface or app.", tech: "Web: Next.js · React · Amplify", connection: "Platform data" },
+          ], note: "The diagram follows the readings. The platform can also send commands to field equipment."
+        },
+      },
+    },
+  },
+  {
+    id: "real-world-agronomy",
+    group: "professional",
+    period: "2025–2026",
+    slug: { pt: "controle-plantio-direto", en: "no-till-seeding-controller" },
+    cover: seedingControllerRender,
+    milestones: ["noctua"],
+    areas: ["hardware", "firmware"],
+    technologies: ["KiCad", "STM32F103", "PWM", "Nextion 4.3″"],
+    images: [
+      {
+        ...seedingControllerRender,
+        caption: { pt: "Modelo da placa de controle projetada no KiCad.", en: "Rendering of the control board designed in KiCad." },
+      },
+      {
+        src: "/projects/real-world-agronomy/placa-e-ihm.jpeg", width: 899, height: 1599,
+        alt: { pt: "Placa de controle ligada em bancada a uma tela Nextion com opções de cultivo", en: "Control board connected on the bench to a Nextion touchscreen showing crop options" },
+        caption: { pt: "Placa de controle e tela Nextion em teste de bancada.", en: "Control board and Nextion touchscreen during bench testing." },
+      },
+      {
+        src: "/projects/real-world-agronomy/placa-de-acionamento.jpeg", width: 899, height: 1599,
+        alt: { pt: "Placa de acionamento dos motores com fusíveis e bornes de ligação", en: "Motor driver board with fuses and terminal blocks" },
+        caption: { pt: "Placa de acionamento dos motores, com fusíveis e conectores para o chicote.", en: "Motor driver board with fuses and connectors for the wiring harness." },
+      },
+    ],
+    copy: {
+      pt: {
+        title: "Controle eletrônico para plantio direto",
+        category: "Automação agrícola · Real World Agronomy",
+        summary: "Eletrônica para um implemento de plantio direto acoplado à colheitadeira. O produtor ajusta a quantidade e a velocidade de distribuição das sementes pela tela.",
+        problem: "A Real World Agronomy precisava controlar os motores de dosagem e dispersão de sementes em um implemento de plantio direto acoplado à colheitadeira.",
+        solution: "O sistema combina uma placa de controle, uma placa de acionamento dos motores e uma interface de operação Nextion de 4,3 polegadas. Pela tela, o produtor configura a quantidade de sementes e a velocidade de distribuição.",
+        contribution: "Gerenciei o projeto e coordenei a equipe da Noctua do levantamento de requisitos à entrega. Projetei as placas eletrônicas de controle e acionamento dos motores. A equipe montou o chicote elétrico completo e validou o sistema em campo.",
+        resultLabel: "Sistema validado em campo e entregue",
+        result: "Após a validação em campo, o sistema foi entregue à Real World Agronomy e está com a empresa.",
+        decisions: [
+          { title: "Dosagem e dispersão", text: "O controle foi dividido em duas funções. Uma regula a quantidade de sementes liberada, e a outra regula a velocidade com que as sementes são dispersas." },
+          { title: "Controle e acionamento em placas dedicadas", text: "A placa com STM32 recebe os ajustes da tela e envia sinais PWM para a placa de acionamento, que comanda os motores." },
+        ],
+        diagram: {
+          steps: [
+            { area: "hardware", label: "Tela do produtor", detail: "O produtor ajusta a quantidade de sementes e a velocidade de distribuição na tela sensível ao toque.", tech: "IHM Nextion de 4,3 polegadas" },
+            { area: "firmware", label: "Placa de controle", detail: "O microcontrolador usa os ajustes recebidos para gerar os sinais que comandam os motores.", tech: "STM32F103 · PWM", connection: "Parâmetros de operação" },
+            { area: "hardware", label: "Dosagem e dispersão", detail: "A placa de acionamento comanda os motores responsáveis por dosar e dispersar as sementes.", tech: "Placa de acionamento · Motores", connection: "Sinais PWM" },
+          ]
+        },
+      },
+      en: {
+        title: "Electronic control for no-till seeding",
+        category: "Agricultural automation · Real World Agronomy",
+        summary: "Control electronics for a combine-mounted no-till seeding implement. Operators set how much seed to apply and how fast to spread it from a touchscreen.",
+        problem: "Real World Agronomy needed a way to control the seed metering and spreading motors on a combine-mounted no-till seeding implement.",
+        solution: "The system combines a control board, a motor driver board and a 4.3-inch Nextion touchscreen. Operators use the screen to set the seed quantity and spreading speed.",
+        contribution: "I managed the project and led the Noctua team from requirements gathering through delivery. I designed the control and motor driver boards. The team assembled the complete wiring harness and validated the system in the field.",
+        resultLabel: "Field-tested system delivered to the client",
+        result: "After field validation, the system was delivered to Real World Agronomy and remains with the company.",
+        decisions: [
+          { title: "Seed metering and spreading", text: "The controller handles two functions. One regulates how much seed is released, and the other regulates how fast it is spread." },
+          { title: "Dedicated control and motor driver boards", text: "The STM32 control board receives the touchscreen settings and sends PWM signals to the driver board, which operates the motors." },
+        ],
+        diagram: {
+          steps: [
+            { area: "hardware", label: "Operator touchscreen", detail: "The operator sets the seed quantity and spreading speed on the touchscreen.", tech: "4.3-inch Nextion HMI" },
+            { area: "firmware", label: "Control board", detail: "The microcontroller uses the operator’s settings to generate the motor control signals.", tech: "STM32F103 · PWM", connection: "Operator settings" },
+            { area: "hardware", label: "Metering and spreading", detail: "The driver board operates the motors that meter and spread the seeds.", tech: "Motor driver board · Motors", connection: "PWM signals" },
+          ]
+        },
+      },
+    },
+  },
+  {
+    id: "reserva-cmei",
+    group: "professional",
+    period: "2023",
+    slug: { pt: "reserva-cmei-pato-branco", en: "pato-branco-childcare-waitlist" },
+    cover: cmeiRegistrationForm,
+    milestones: ["prefeitura-software"],
+    areas: ["web", "data", "cloud"],
+    technologies: ["Next.js", "MongoDB", "Google Cloud Platform (GCP)"],
+    links: [
+      { href: "https://edu.patobranco.pr.gov.br/", label: { pt: "Portal da Secretaria de Educação e Cultura", en: "Department of Education and Culture portal" } },
+      { href: "https://edu.patobranco.pr.gov.br/reserva/cmei", label: { pt: "Formulário Reserva CMEI", en: "CMEI application form" } },
+    ],
+    images: [
+      {
+        ...cmeiRegistrationForm,
+        caption: { pt: "Formulário público para solicitar vaga nos Centros Municipais de Educação Infantil de Pato Branco.", en: "Public application form for a place at one of Pato Branco’s municipal early childhood education centers." },
+      },
+    ],
+    copy: {
+      pt: {
+        title: "Reserva CMEI de Pato Branco",
+        category: "Serviço público · Educação",
+        summary: "Sistema de cadastro para solicitar vagas nos CMEIs, com relatórios para a gestão da lista de espera municipal.",
+        problem: "A Prefeitura precisava centralizar as solicitações de vaga nos Centros Municipais de Educação Infantil (CMEIs) e acompanhar a demanda na cidade.",
+        solution: "O portal reúne o formulário de inscrição das famílias e a página inicial da Secretaria Municipal de Educação e Cultura. O sistema usa os dados das inscrições para gerar relatórios para a equipe da Secretaria.",
+        contribution: "Como desenvolvedor na Prefeitura de Pato Branco, defini a arquitetura do sistema com Next.js e MongoDB, desenvolvi o cadastro e criei a página inicial da Secretaria Municipal de Educação e Cultura.",
+        resultLabel: "Relatórios para gerir a lista de espera dos CMEIs",
+        result: "A Secretaria usa os relatórios gerados a partir dos cadastros para acompanhar a lista de espera no município e planejar a oferta de vagas.",
+        decisions: [
+          { title: "Cadastro centralizado", text: "O formulário organiza as informações da solicitação e as opções de CMEI indicadas pelas famílias. A aplicação usa Next.js e armazena os cadastros em MongoDB. A hospedagem foi feita no Google Cloud Platform (GCP)." },
+          { title: "Acesso aos serviços da Secretaria", text: "A página inicial reúne os serviços de educação infantil e encaminha as famílias ao formulário de inscrição." },
+        ],
+        diagram: {
+          steps: [
+            { area: "web", label: "Solicitação", detail: "A família preenche o formulário on-line e indica os CMEIs de preferência.", tech: "Next.js" },
+            { area: "data", label: "Cadastro", detail: "As solicitações ficam reunidas em uma base de dados municipal.", tech: "MongoDB", connection: "Formulário enviado" },
+            { area: "data", label: "Relatórios", detail: "A Secretaria consulta relatórios gerados a partir dos cadastros para gerir a lista de espera.", tech: "Gestão municipal", connection: "Dados dos cadastros" },
+          ]
+        },
+      },
+      en: {
+        title: "Pato Branco CMEI application system",
+        category: "Public services · Education",
+        summary: "A web application for requesting places at municipal early childhood education centers, with reports for managing the citywide waitlist.",
+        problem: "Pato Branco City Hall needed to bring applications for places at its municipal early childhood education centers (CMEIs) together and track demand across the city.",
+        solution: "The portal includes the family application form and the Department of Education and Culture homepage. The system uses application data to generate reports for department staff.",
+        contribution: "As a software developer at Pato Branco City Hall, I defined the system architecture using Next.js and MongoDB, built the application form and created the Department of Education and Culture homepage.",
+        resultLabel: "Reports for managing the preschool waitlist",
+        result: "The department uses reports generated from applications to track the citywide waitlist and plan the availability of places.",
+        decisions: [
+          { title: "Centralized applications", text: "The form organizes application details and families’ preferred centers. The application uses Next.js and stores applications in MongoDB. It was hosted on Google Cloud Platform (GCP)." },
+          { title: "Access to department services", text: "The department homepage brings together early childhood education services and directs families to the application form." },
+        ],
+        diagram: {
+          steps: [
+            { area: "web", label: "Application", detail: "Families fill in the online form and select their preferred centers.", tech: "Next.js" },
+            { area: "data", label: "Records", detail: "Applications are collected in a municipal database.", tech: "MongoDB", connection: "Submitted form" },
+            { area: "data", label: "Reports", detail: "Department staff use reports generated from application records to manage the waitlist.", tech: "Municipal services", connection: "Application records" },
+          ]
+        },
+      },
+    },
+  },
+  {
+    id: "qualifica-pato-branco",
+    group: "professional",
+    period: "2023",
+    slug: { pt: "qualifica-pato-branco", en: "qualifica-pato-branco" },
+    milestones: ["prefeitura-software"],
+    areas: ["web", "data", "cloud"],
+    technologies: ["PHP", "MySQL", "Google Cloud Platform (GCP)"],
+    links: [
+      { href: "https://qualificapb.com.br/", label: { pt: "Plataforma Qualifica Pato Branco", en: "Qualifica Pato Branco platform" } },
+      { href: "https://patobranco.pr.gov.br/secretaria-municipal-de-desenvolvimento-economico/", label: { pt: "Programa Qualifica PB na Prefeitura", en: "Qualifica PB program at Pato Branco City Hall" } },
+    ],
+    copy: {
+      pt: {
+        title: "Qualifica Pato Branco",
+        category: "Serviço público · Capacitação",
+        summary: "Plataforma municipal que divulga cursos de capacitação profissional para a população de Pato Branco.",
+        problem: "O programa municipal precisava reunir as oportunidades de capacitação em um canal público de consulta.",
+        solution: "A plataforma apresenta cursos de diferentes áreas, com informações sobre a instituição responsável, a data de início e o conteúdo de cada oferta.",
+        contribution: "Em 2023, durante meu trabalho como desenvolvedor na Prefeitura de Pato Branco, participei do desenvolvimento do back-end da plataforma.",
+        resultLabel: "Catálogo público de cursos de capacitação",
+        result: "A população de Pato Branco pode consultar em um só lugar as ofertas de capacitação do programa Qualifica PB.",
+        decisions: [
+          { title: "Back-end e hospedagem", text: "O back-end foi desenvolvido em PHP, com MySQL para armazenamento de dados. A aplicação foi hospedada no Google Cloud Platform (GCP)." },
+        ],
+      },
+      en: {
+        title: "Qualifica Pato Branco",
+        category: "Public services · Training",
+        summary: "A municipal platform that lists vocational training courses for residents of Pato Branco.",
+        problem: "The municipal program needed a public place to list its training opportunities.",
+        solution: "The platform presents courses across several subject areas, with the provider, start date and description for each offering.",
+        contribution: "In 2023, while working as a software developer at Pato Branco City Hall, I contributed to the platform’s back-end development.",
+        resultLabel: "Public catalog of vocational training courses",
+        result: "Pato Branco residents can find the Qualifica PB program’s training opportunities in one place.",
+        decisions: [
+          { title: "Back end and hosting", text: "The back end was built with PHP and used MySQL for data storage. The application was hosted on Google Cloud Platform (GCP)." },
+        ],
+      },
+    },
+  },
+  {
+    id: "robotica-educacional",
+    group: "professional",
+    period: "2022–2023",
+    slug: { pt: "formacao-professores-robotica", en: "robotics-teacher-training" },
+    cover: { ...roboticsClassPhoto, objectPosition: "50% 53%" },
+    milestones: ["prefeitura-software"],
+    areas: ["hardware", "firmware"],
+    technologies: [],
+    links: [
+      { href: "https://patob.com.br/2023/08/10/projeto-de-robotica-22-professores-de-dez-municipios-da-regiao-sao-certificados/", label: { pt: "PatoB · Reportagem sobre a certificação dos professores", en: "PatoB · Coverage of the teacher certification ceremony (in Portuguese)" } },
+      { href: "https://patobranco.pr.gov.br/wp-content/uploads/2024/07/PE-272024-Robotica-Remanescentes.pdf", label: { pt: "Prefeitura de Pato Branco · Histórico e certificação da primeira turma (PDF)", en: "Pato Branco City Hall · Program history and first cohort certification (PDF in Portuguese)" } },
+    ],
+    images: [
+      {
+        ...roboticsClassPhoto,
+        caption: { pt: "Uma das aulas de robótica que ministrei.", en: "One of the robotics classes I taught." },
+      },
+      {
+        src: "/projects/robotica-educacional/robo-chassi-modular.jpeg", width: 900, height: 1600,
+        alt: { pt: "Robô seguidor de linha com chassi modular e luzes vermelhas", en: "Line-following robot with a modular chassis and red lights" },
+        caption: { pt: "Robô seguidor de linha com chassi modular, montado por um participante.", en: "Modular line-following robot built by a participant." },
+      },
+      {
+        src: "/projects/robotica-educacional/robo-personalizado-verde.jpeg", width: 899, height: 1599,
+        alt: { pt: "Robô sobre duas rodas com carroceria de papelão pintada de verde, azul e amarelo", en: "Wheeled robot with a green, blue and yellow painted cardboard body" },
+        caption: { pt: "Montagem de um participante com carroceria personalizada em papelão.", en: "A participant’s robot with a custom cardboard body." },
+      },
+      {
+        src: "/projects/robotica-educacional/robo-personalizado-vermelho.jpeg", width: 899, height: 1599,
+        alt: { pt: "Robô com carroceria vermelha pintada à mão e sensor visível na parte frontal", en: "Robot with a hand-painted red body and a visible front sensor" },
+        caption: { pt: "Outro robô montado na formação, com o sensor visível na parte frontal.", en: "Another robot built during the course, with its front sensor visible." },
+      },
+
+    ],
+    copy: {
+      pt: {
+        title: "Formação de professores em robótica",
+        category: "Educação pública · Robótica educacional",
+        summary: "Formação prática para professores da regional de educação de Pato Branco, com montagem e programação de robôs seguidores de linha.",
+        problem: "O projeto regional buscava preparar professores da rede municipal para levar a robótica às escolas, com foco em alunos do 4º e do 5º ano do ensino fundamental.",
+        solution: "A formação usou a abordagem STEAM para ensinar eletrônica, programação, prototipagem e pensamento computacional com atividades práticas de robótica.",
+        contribution: "Entre 2022 e 2023, integrei a equipe de instrutores. Montei os kits de robótica, preparei e ministrei aulas e elaborei um plano de aula para que os professores pudessem aplicar as atividades em seus municípios.",
+        resultLabel: "22 professores de dez municípios certificados",
+        result: "Na atividade final, cada professor desenvolveu seu próprio robô seguidor de linha. Em 10 de agosto de 2023, 22 professores de dez municípios do Sudoeste do Paraná receberam a certificação da primeira etapa.",
+        decisions: [
+          { title: "Um projeto prático para integrar os conceitos", text: "O robô seguidor de linha reúne montagem, eletrônica e programação em um exercício. Os professores puderam testar como o robô respondia às leituras dos sensores ao percorrer uma pista." },
+          { title: "Materiais para aplicar as atividades nas escolas", text: "O plano de aula orientava a realização das atividades nas turmas. Cada professor recebeu um notebook e cada município recebeu dez kits de robótica para trabalhar com os alunos." },
+        ],
+      },
+      en: {
+        title: "Robotics training for teachers",
+        category: "Public education · Educational robotics",
+        summary: "Hands-on training for teachers in the Pato Branco education region, centered on building and programming line-following robots.",
+        problem: "The regional program trained municipal school teachers to bring robotics into their classrooms, with a focus on fourth- and fifth-grade students.",
+        solution: "The course used a STEAM approach to teach electronics, programming, prototyping and computational thinking through hands-on robotics activities.",
+        contribution: "From 2022 to 2023, I was part of the instructor team. I assembled the robotics kits, prepared and taught classes, and wrote a lesson plan that teachers could use in their own municipalities.",
+        resultLabel: "22 teachers from ten municipalities certified",
+        result: "For the final project, each teacher built their own line-following robot. On August 10, 2023, 22 teachers from ten municipalities in southwestern Paraná received certificates for completing the first phase.",
+        decisions: [
+          { title: "A hands-on project to bring the concepts together", text: "The line-following robot combines assembly, electronics and programming in one exercise. Teachers could see how the robot responded to sensor readings as it moved along a track." },
+          { title: "Materials for running the activities in schools", text: "The lesson plan helped teachers run the activities in their own classes. Each teacher received a laptop, and each municipality received ten robotics kits for classroom use." },
+        ],
       },
     },
   },
   {
     id: "medidor",
+    group: "university",
+    period: "2026",
     slug: { pt: "medidor-inteligente-ieee-2030-5", en: "ieee-2030-5-smart-meter" },
     featured: true,
     cover: { ...installedMeterPhoto, objectPosition: "50% 42%" },
@@ -158,12 +422,14 @@ export const projects: readonly Project[] = [
           { title: "Verificação em campo", text: "Após o ajuste em bancada, as tensões das três unidades foram comparadas com as de um medidor comercial ligado ao mesmo barramento. As diferenças percentuais médias por fase ficaram entre −1,66% e −1,16% no recorte analisado." },
           { title: "Atualização remota do firmware", text: "Uma evolução posterior do firmware acrescentou download por HTTPS e instalação em dois slots, com retorno à versão anterior previsto para falhas de inicialização. Os resultados de campo acima se referem à medição e à publicação do TCC." },
         ],
-        diagram: { steps: [
-          { area: "hardware", label: "Instrumentação", detail: "A placa principal condiciona os sinais de tensão. A shield frontal mede a corrente e encaminha os sinais analógicos ao STM32. A instalação em campo usa transformadores de corrente.", tech: "KiCad · Instrumentação trifásica" },
-          { area: "firmware", label: "STM32", detail: "O STM32 amostra os sinais e calcula grandezas como tensão, corrente, potência e energia. O processamento acontece no próprio equipamento.", tech: "STM32F411CE · Processamento de sinais", connection: "Sinais analógicos" },
-          { area: "firmware", label: "ESP32-C6", detail: "O ESP32 recebe as medições pela serial, atualiza o display e prepara os recursos de medição para envio pela rede.", tech: "Rust · UART · Wi-Fi", connection: "Interface serial" },
-          { area: "data", label: "Servidor", detail: "O cliente publica as leituras no servidor IEEE 2030.5, que as disponibiliza para consulta na plataforma Energia PB.", tech: "IEEE 2030.5 · HTTPS", connection: "Wi-Fi / HTTPS" },
-        ] },
+        diagram: {
+          steps: [
+            { area: "hardware", label: "Instrumentação", detail: "A placa principal condiciona os sinais de tensão. A shield frontal mede a corrente e encaminha os sinais analógicos ao STM32. A instalação em campo usa transformadores de corrente.", tech: "KiCad · Instrumentação trifásica" },
+            { area: "firmware", label: "STM32", detail: "O STM32 amostra os sinais e calcula grandezas como tensão, corrente, potência e energia. O processamento acontece no próprio equipamento.", tech: "STM32F411CE · Processamento de sinais", connection: "Sinais analógicos" },
+            { area: "firmware", label: "ESP32-C6", detail: "O ESP32 recebe as medições pela serial, atualiza o display e prepara os recursos de medição para envio pela rede.", tech: "Rust · UART · Wi-Fi", connection: "Interface serial" },
+            { area: "data", label: "Servidor", detail: "O cliente publica as leituras no servidor IEEE 2030.5, que as disponibiliza para consulta na plataforma Energia PB.", tech: "IEEE 2030.5 · HTTPS", connection: "Wi-Fi / HTTPS" },
+          ]
+        },
       },
       en: {
         title: "IEEE 2030.5 smart meter",
@@ -182,17 +448,21 @@ export const projects: readonly Project[] = [
           { title: "Field verification", text: "After bench adjustment, voltages from the three units were compared with a commercial meter connected to the same busbar. Average percentage differences per phase ranged from −1.66% to −1.16% in the period analyzed." },
           { title: "Remote firmware updates", text: "A later firmware revision added HTTPS downloads and a two-slot installation flow designed to recover the previous version after boot failure. The field results above cover the capstone’s metering and publishing." },
         ],
-        diagram: { steps: [
-          { area: "hardware", label: "Instrumentation", detail: "The main board conditions the voltage signals. The front shield measures current and sends analog signals to the STM32. The field installation uses current transformers.", tech: "KiCad · Three-phase instrumentation" },
-          { area: "firmware", label: "STM32", detail: "The STM32 samples signals and calculates quantities such as voltage, current, power and energy. Processing takes place on the meter.", tech: "STM32F411CE · Signal processing", connection: "Analog signals" },
-          { area: "firmware", label: "ESP32-C6", detail: "The ESP32 receives the measurements over serial, updates the display and prepares measurement resources for publishing over the network.", tech: "Rust · UART · Wi-Fi", connection: "Serial interface" },
-          { area: "data", label: "Server", detail: "The client publishes readings to the IEEE 2030.5 server, where the Energia PB platform makes them available for viewing.", tech: "IEEE 2030.5 · HTTPS", connection: "Wi-Fi / HTTPS" },
-        ] },
+        diagram: {
+          steps: [
+            { area: "hardware", label: "Instrumentation", detail: "The main board conditions the voltage signals. The front shield measures current and sends analog signals to the STM32. The field installation uses current transformers.", tech: "KiCad · Three-phase instrumentation" },
+            { area: "firmware", label: "STM32", detail: "The STM32 samples signals and calculates quantities such as voltage, current, power and energy. Processing takes place on the meter.", tech: "STM32F411CE · Signal processing", connection: "Analog signals" },
+            { area: "firmware", label: "ESP32-C6", detail: "The ESP32 receives the measurements over serial, updates the display and prepares measurement resources for publishing over the network.", tech: "Rust · UART · Wi-Fi", connection: "Serial interface" },
+            { area: "data", label: "Server", detail: "The client publishes readings to the IEEE 2030.5 server, where the Energia PB platform makes them available for viewing.", tech: "IEEE 2030.5 · HTTPS", connection: "Wi-Fi / HTTPS" },
+          ]
+        },
       },
     },
   },
   {
     id: "combustion-daq",
+    group: "university",
+    period: "2026",
     slug: { pt: "combustion-daq", en: "combustion-daq" },
     cover: { ...combustionBoardPhoto, objectPosition: "50% 55%" },
     milestones: ["pesquisa-combustao", "utfpr"],
@@ -258,11 +528,13 @@ export const projects: readonly Project[] = [
           { title: "Uma interface para análise e registro", text: "O ICM reúne curvas de pressão no tempo e por ângulo, análise por ciclo e o armazenamento de sessões, amostras e indicadores em SQLite." },
           { title: "Execução sem bancada", text: "O simulador usa a mesma interface de aquisição do aplicativo. O empacotamento em AppImage reúne o aplicativo e suas dependências para Linux." },
         ],
-        diagram: { steps: [
-          { area: "hardware", label: "Placa de aquisição", detail: "O esquemático reúne alimentação, interface do encoder e filtragem e adequação de nível do sinal analógico antes do STM32.", tech: "KiCad · Encoder · Condicionamento" },
-          { area: "firmware", label: "Firmware STM32", detail: "No protótipo versionado, o STM32 lê a posição pelo encoder, converte a pressão pelo ADC e envia amostras binárias em blocos por USB.", tech: "STM32F411 · ADC · USB CDC", connection: "Sinal analógico e pulsos" },
-          { area: "data", label: "Internal Combustion Monitor", detail: "O ICM documenta um leitor USB serial para IC-HDP/1 em JSON por linha. Também aceita dados simulados, exibe curvas por ciclo e registra sessões em SQLite.", tech: "Python · Dear PyGui · SQLite", connection: "USB · formatos a conciliar" },
-        ], note: "A demonstração em bancada integrou o protótipo em fenolite ao monitor. Os repositórios consultados documentam formatos USB distintos para o firmware e o ICM, respectivamente quadros binários e JSON por linha. A compatibilidade entre essas revisões específicas ainda precisa ser confirmada." },
+        diagram: {
+          steps: [
+            { area: "hardware", label: "Placa de aquisição", detail: "O esquemático reúne alimentação, interface do encoder e filtragem e adequação de nível do sinal analógico antes do STM32.", tech: "KiCad · Encoder · Condicionamento" },
+            { area: "firmware", label: "Firmware STM32", detail: "No protótipo versionado, o STM32 lê a posição pelo encoder, converte a pressão pelo ADC e envia amostras binárias em blocos por USB.", tech: "STM32F411 · ADC · USB CDC", connection: "Sinal analógico e pulsos" },
+            { area: "data", label: "Internal Combustion Monitor", detail: "O ICM documenta um leitor USB serial para IC-HDP/1 em JSON por linha. Também aceita dados simulados, exibe curvas por ciclo e registra sessões em SQLite.", tech: "Python · Dear PyGui · SQLite", connection: "USB · formatos a conciliar" },
+          ], note: "A demonstração em bancada integrou o protótipo em fenolite ao monitor. Os repositórios consultados documentam formatos USB distintos para o firmware e o ICM, respectivamente quadros binários e JSON por linha. A compatibilidade entre essas revisões específicas ainda precisa ser confirmada."
+        },
       },
       en: {
         title: "Combustion DAQ",
@@ -279,11 +551,13 @@ export const projects: readonly Project[] = [
           { title: "Analysis and recording in one interface", text: "ICM brings together pressure-versus-time and pressure-versus-angle plots, cycle analysis and SQLite storage for sessions, samples and indicators." },
           { title: "Operation without the test bench", text: "The simulator uses the same acquisition interface as the application. The AppImage bundles the application and its dependencies for Linux." },
         ],
-        diagram: { steps: [
-          { area: "hardware", label: "Acquisition board", detail: "The schematic includes power, an encoder interface, and analog filtering and level shifting ahead of the STM32.", tech: "KiCad · Encoder · Signal conditioning" },
-          { area: "firmware", label: "STM32 firmware", detail: "In the checked-in prototype, the STM32 reads encoder position, samples pressure through the ADC and sends blocks of binary samples over USB.", tech: "STM32F411 · ADC · USB CDC", connection: "Analog signal and pulses" },
-          { area: "data", label: "Internal Combustion Monitor", detail: "ICM documents a USB serial reader for IC-HDP/1 in JSON Lines. It also accepts simulated data, plots cycles and records sessions in SQLite.", tech: "Python · Dear PyGui · SQLite", connection: "USB · differing formats" },
-        ], note: "The bench demonstration integrated the phenolic-board prototype with the monitor. The firmware and ICM repositories document different USB formats, binary frames and JSON Lines respectively. Compatibility between those specific revisions is still to be confirmed." },
+        diagram: {
+          steps: [
+            { area: "hardware", label: "Acquisition board", detail: "The schematic includes power, an encoder interface, and analog filtering and level shifting ahead of the STM32.", tech: "KiCad · Encoder · Signal conditioning" },
+            { area: "firmware", label: "STM32 firmware", detail: "In the checked-in prototype, the STM32 reads encoder position, samples pressure through the ADC and sends blocks of binary samples over USB.", tech: "STM32F411 · ADC · USB CDC", connection: "Analog signal and pulses" },
+            { area: "data", label: "Internal Combustion Monitor", detail: "ICM documents a USB serial reader for IC-HDP/1 in JSON Lines. It also accepts simulated data, plots cycles and records sessions in SQLite.", tech: "Python · Dear PyGui · SQLite", connection: "USB · differing formats" },
+          ], note: "The bench demonstration integrated the phenolic-board prototype with the monitor. The firmware and ICM repositories document different USB formats, binary frames and JSON Lines respectively. Compatibility between those specific revisions is still to be confirmed."
+        },
       },
     },
   },

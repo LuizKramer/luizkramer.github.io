@@ -9,6 +9,7 @@ export function ProjectCard({ project, locale, featured = false }: { project: Pr
   const item = project.copy[locale];
   const t = copy[locale];
   const { cover } = project;
+  const Title = featured ? "h4" : "h3";
   const nodes = item.diagram?.steps.map(({ area }) => area) ?? project.areas;
 
   return (
@@ -32,8 +33,8 @@ export function ProjectCard({ project, locale, featured = false }: { project: Pr
           <span className="card-arrow" aria-hidden="true"><ArrowUpRight size={22} strokeWidth={1.6} /></span>
         </div>
         <div className="card-copy">
-          <p className="overline">{item.category}</p>
-          <h3>{item.title}</h3>
+          <p className="overline">{item.category}{!featured && ` · ${project.period}`}</p>
+          <Title className="card-title">{item.title}</Title>
           <p>{item.summary}</p>
           {featured && item.contributionSummary && (
             <div className="card-contribution">

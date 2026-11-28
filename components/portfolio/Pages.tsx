@@ -2,7 +2,7 @@ import { ArrowDown, ArrowLeft, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { milestoneTypeNames, type Locale } from "@/data/portfolio";
+import { milestoneTypeNames, projectGroups, type Locale } from "@/data/portfolio";
 import { projects } from "@/data/projects";
 import {
   catalogPaths, copy, findProject, formatPeriod, homePaths, milestonesForProject, pageMetadata, projectPaths,
@@ -12,6 +12,30 @@ import { AreaIcon } from "./AreaIcon";
 import { FlowDiagram } from "./FlowDiagram";
 import { ProjectCard } from "./ProjectCard";
 import { SiteFrame } from "./SiteFrame";
+
+function ProjectsByGroup({ locale, featured = false }: { locale: Locale; featured?: boolean }) {
+  const GroupHeading = featured ? "h3" : "h2";
+  const surface = featured ? "featured" : "catalog";
+
+  return (
+    <div className={`project-groups ${surface}-project-groups`}>
+      {projectGroups.map((group) => {
+        const entries = projects.filter((project) => project.group === group && (!featured || project.featured));
+        if (entries.length === 0) return null;
+        const headingId = `${surface}-${group}`;
+
+        return (
+          <section className="project-group" key={group} aria-labelledby={headingId}>
+            <GroupHeading className="project-group-heading" id={headingId}>{copy[locale].projectGroups[group]}</GroupHeading>
+            <div className="project-grid">
+              {entries.map((project) => <ProjectCard project={project} locale={locale} featured={featured} key={project.id} />)}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  );
+}
 
 export function HomePage({ locale }: { locale: Locale }) {
   const t = copy[locale];
@@ -43,16 +67,14 @@ export function HomePage({ locale }: { locale: Locale }) {
           </ol>
         </div>
       </section>
+      <AboutSection locale={locale} />
       <section className="shell section featured-section" aria-labelledby="featured-title">
         <div className="section-head">
           <h2 id="featured-title">{t.featured}</h2>
           <Link className="text-link" href={catalogPaths[locale]}>{t.viewCatalog} <ArrowUpRight size={18} aria-hidden="true" /></Link>
         </div>
-        <div className="project-grid featured-grid">
-          {projects.filter((project) => project.featured).map((project) => <ProjectCard project={project} locale={locale} featured key={project.id} />)}
-        </div>
+        <ProjectsByGroup locale={locale} featured />
       </section>
-      <AboutSection locale={locale} />
     </SiteFrame>
   );
 }
@@ -67,9 +89,7 @@ export function CatalogPage({ locale }: { locale: Locale }) {
           <h1>{t.catalogTitle}</h1>
           <p>{t.catalogIntro}</p>
         </div>
-        <div className="project-grid">
-          {projects.map((project) => <ProjectCard project={project} locale={locale} key={project.id} />)}
-        </div>
+        <ProjectsByGroup locale={locale} />
       </div>
     </SiteFrame>
   );
@@ -89,6 +109,7 @@ export async function ProjectPage({ locale, params }: { locale: Locale; params: 
   if (!project) notFound();
   const t = copy[locale];
   const item = project.copy[locale];
+  const { technologies, links = [] } = project;
   const milestones = milestonesForProject(project);
   const overview = [
     { label: t.problem, value: item.problem },
@@ -115,12 +136,14 @@ export async function ProjectPage({ locale, params }: { locale: Locale; params: 
             <FlowDiagram steps={item.diagram.steps} label={t.diagramControl} note={item.diagram.note} />
           </section>
         )}
-        <section className="project-section" aria-labelledby="decisions">
-          <h2 id="decisions">{t.decisions}</h2>
-          <div className="decision-grid">
-            {item.decisions.map((decision) => <div className="decision" key={decision.title}><h3>{decision.title}</h3><p>{decision.text}</p></div>)}
-          </div>
-        </section>
+        {item.decisions.length > 0 && (
+          <section className="project-section" aria-labelledby="decisions">
+            <h2 id="decisions">{t.decisions}</h2>
+            <div className="decision-grid">
+              {item.decisions.map((decision) => <div className="decision" key={decision.title}><h3>{decision.title}</h3><p>{decision.text}</p></div>)}
+            </div>
+          </section>
+        )}
         {project.images?.length ? (
           <section className="project-section" aria-labelledby="gallery">
             <h2 id="gallery">{t.gallery}</h2>
@@ -139,20 +162,24 @@ export async function ProjectPage({ locale, params }: { locale: Locale; params: 
             </div>
           </section>
         ) : null}
-        <div className="resources">
-          <section aria-labelledby="technologies">
-            <h2 id="technologies">{t.technologies}</h2>
-            <ul className="text-tags">{project.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>
-          </section>
-          {project.links?.length ? (
-            <section aria-labelledby="references">
-              <h2 id="references">{t.references}</h2>
-              <ul className="resource-links">{project.links.map((link) => (
-                <li key={link.href}><a href={link.href}>{link.label[locale]} <ArrowUpRight size={16} aria-hidden="true" /></a></li>
-              ))}</ul>
-            </section>
-          ) : null}
-        </div>
+        {(technologies.length > 0 || links.length > 0) && (
+          <div className="resources">
+            {technologies.length > 0 && (
+              <section aria-labelledby="technologies">
+                <h2 id="technologies">{t.technologies}</h2>
+                <ul className="text-tags">{technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>
+              </section>
+            )}
+            {links.length > 0 && (
+              <section aria-labelledby="references">
+                <h2 id="references">{t.references}</h2>
+                <ul className="resource-links">{links.map((link) => (
+                  <li key={link.href}><a href={link.href}>{link.label[locale]} <ArrowUpRight size={16} aria-hidden="true" /></a></li>
+                ))}</ul>
+              </section>
+            )}
+          </div>
+        )}
         {(item.origin || milestones.length > 0) && (
           <section className="project-section" aria-labelledby="project-context">
             <h2 id="project-context">{t.projectContext}</h2>

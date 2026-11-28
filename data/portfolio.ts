@@ -36,8 +36,12 @@ export type ProjectCopy = {
 
 type ProjectImage = { src: string; width: number; height: number; alt: Localized<string> };
 
+export const projectGroups = ["professional", "university"] as const;
+
 export type Project = {
   id: string;
+  group: (typeof projectGroups)[number];
+  period: string;
   slug: Localized<string>;
   milestones: string[];
   technologies: string[];

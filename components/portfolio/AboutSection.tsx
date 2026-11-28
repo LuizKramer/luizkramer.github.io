@@ -18,23 +18,29 @@ export function AboutSection({ locale }: { locale: Locale }) {
           <figcaption><strong>{profile.shortName}</strong><span>Pato Branco, PR</span></figcaption>
         </figure>
         <div className="about-details">
+          <div className="about-topic about-leadership">
+            <h3>{t.leadershipTitle}</h3>
+            <p>{t.leadership}</p>
+          </div>
           <div className="about-topic">
             <h3>{t.currentTitle}</h3>
             <p>{t.current}</p>
           </div>
           <div className="about-topic">
-            <h3>{t.pastTitle}</h3>
-            <p>{t.past}</p>
+            <h3>{t.interestsTitle}</h3>
+            <ul className="text-tags">
+              {t.interests.map((interest) => <li key={interest}>{interest}</li>)}
+            </ul>
           </div>
           <div className="about-topic">
             <h3>{t.personalTitle}</h3>
             <p>{t.personal}</p>
           </div>
-          <figure className="about-quote">
-            <blockquote cite={quoteSource}><p>“{t.quote}”</p></blockquote>
-            <figcaption><cite><a href={quoteSource}>{t.book}</a></cite>, Antoine de Saint-Exupéry</figcaption>
-          </figure>
         </div>
+        <figure className="about-quote">
+          <blockquote cite={quoteSource}><p>“{t.quote}”</p></blockquote>
+          <figcaption><cite><a href={quoteSource}>{t.book}</a></cite>, Antoine de Saint-Exupéry</figcaption>
+        </figure>
       </div>
     </section>
   );

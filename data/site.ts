@@ -12,63 +12,47 @@ export const catalogPaths: Localized<string> = { pt: "/projetos/", en: "/en/proj
 
 export const copy = {
   pt: {
-    skip: "Pular para o conteúdo", navigation: "Navegação principal", journey: "Jornada", projects: "Projetos",
-    contact: "Contato", switchLanguage: "Read this page in English", home: "Página inicial",
+    skip: "Pular para o conteúdo", navigation: "Navegação principal", projects: "Projetos",
+    contact: "Contato", about: "Sobre", switchLanguage: "Read this page in English", home: "Página inicial",
     hero: "Engenharia de produto", heroAccent: "da placa à nuvem.",
     intro: "Sou Luiz Kramer, engenheiro de computação. Desenvolvo produtos que integram hardware, sistemas embarcados, IoT e software.",
-    exploreJourney: "Explorar minha jornada", seeProjects: "Ver projetos",
+    seeProjects: "Ver projetos", meetMe: "Quem sou eu",
     heroFlow: "Do dispositivo à aplicação", hardware: "Hardware", hardwareDetail: "Placas e sensores",
     firmware: "Firmware", firmwareDetail: "Aquisição e controle", cloudWeb: "Cloud e software", cloudWebDetail: "Dados e aplicações",
-    journeyTitle: "Minha trajetória",
-    journeyIntro: "Formação, pesquisa e experiências que moldaram minha forma de desenvolver produtos.",
-    areaFilter: "Destacar marcos por área", allAreas: "Todas as áreas", timeOverview: "Períodos em paralelo",
-    timeIntro: "Selecione um marco no gráfico para ir aos detalhes.", since: "Desde", endYear: "Conclusão prevista",
-    active: (count: number) => `${count} ${count === 1 ? "marco em destaque" : "marcos em destaque"}`,
-    allVisible: (count: number) => `${count} marcos na jornada`,
-    skills: "Competências", related: "Projetos relacionados",
+    since: "Desde", endYear: "Conclusão prevista",
     featured: "Projetos em destaque", catalogTitle: "Catálogo de projetos",
     catalogIntro: "Projetos de produto e pesquisa em que trabalhei, dos circuitos e do firmware às aplicações e aos dados.",
     viewCatalog: "Ver catálogo completo", backCatalog: "Voltar aos projetos",
     problem: "O problema", solution: "O que construímos", contribution: "Minha contribuição", result: "Resultado documentado",
     architecture: "Como funciona", diagramControl: "Etapas do fluxo de dados", decisions: "Decisões técnicas",
     technologies: "Tecnologias", references: "Links e referências", gallery: "Imagens do projeto",
-    projectJourney: "Onde o projeto entra na jornada",
+    projectContext: "Contexto do projeto",
     contactTitle: "Vamos conversar?", resume: "Baixar currículo (PDF)", top: "Voltar ao topo",
-    homeDescription: "Portfólio de Luiz Kramer. Uma jornada por engenharia de produto, sistemas embarcados, IoT e software.",
+    homeDescription: "Portfólio de Luiz Kramer. Projetos de engenharia de produto, sistemas embarcados, IoT e software.",
   },
   en: {
-    skip: "Skip to content", navigation: "Main navigation", journey: "Journey", projects: "Projects",
-    contact: "Contact", switchLanguage: "Ler esta página em português", home: "Home",
+    skip: "Skip to content", navigation: "Main navigation", projects: "Projects",
+    contact: "Contact", about: "About", switchLanguage: "Ler esta página em português", home: "Home",
     hero: "Product engineering", heroAccent: "from board to cloud.",
     intro: "I’m Luiz Kramer, a computer engineer. I build products that bring together hardware, embedded systems, IoT and software.",
-    exploreJourney: "Explore my journey", seeProjects: "View projects",
+    seeProjects: "View projects", meetMe: "About me",
     heroFlow: "From device to application", hardware: "Hardware", hardwareDetail: "Boards and sensors",
     firmware: "Firmware", firmwareDetail: "Acquisition and control", cloudWeb: "Cloud and software", cloudWebDetail: "Data and applications",
-    journeyTitle: "My journey",
-    journeyIntro: "The education, research and work that shaped how I build products.",
-    areaFilter: "Highlight milestones by area", allAreas: "All areas", timeOverview: "Overlapping periods",
-    timeIntro: "Select a milestone in the chart to jump to its details.", since: "Since", endYear: "Expected completion",
-    active: (count: number) => `${count} ${count === 1 ? "highlighted milestone" : "highlighted milestones"}`,
-    allVisible: (count: number) => `${count} milestones in the journey`,
-    skills: "Skills", related: "Related projects",
+    since: "Since", endYear: "Expected completion",
     featured: "Featured projects", catalogTitle: "Project catalog",
     catalogIntro: "Product and research projects I’ve worked on, from circuits and firmware to applications and data.",
     viewCatalog: "View the full catalog", backCatalog: "Back to projects",
     problem: "The problem", solution: "What we built", contribution: "My contribution", result: "Documented result",
     architecture: "How it works", diagramControl: "Data flow stages", decisions: "Technical decisions",
     technologies: "Technologies", references: "Links and references", gallery: "Project images",
-    projectJourney: "Where this fits in my journey",
+    projectContext: "Project context",
     contactTitle: "Let’s talk", resume: "Download résumé (PDF, Portuguese)", top: "Back to top",
-    homeDescription: "Luiz Kramer’s portfolio. A journey through product engineering, embedded systems, IoT and software.",
+    homeDescription: "Luiz Kramer’s portfolio. Projects in product engineering, embedded systems, IoT and software.",
   },
 } satisfies Localized<object>;
 
 export function projectPaths(project: Project): Localized<string> {
   return { pt: `${catalogPaths.pt}${project.slug.pt}/`, en: `${catalogPaths.en}${project.slug.en}/` };
-}
-
-export function milestoneHref(locale: Locale, id: string) {
-  return `${homePaths[locale]}#${id}`;
 }
 
 export function formatPeriod({ period: { start, end, ongoing } }: Milestone, locale: Locale) {
@@ -112,10 +96,6 @@ export function pageMetadata(locale: Locale, paths: Localized<string>, title: st
     },
     twitter: { card: "summary_large_image", title: fullTitle, description, images: ["/social-card.png"] },
   };
-}
-
-export function projectsForMilestone(id: string) {
-  return projects.filter((project) => project.milestones.includes(id));
 }
 
 export function milestonesForProject(project: Project) {

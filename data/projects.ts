@@ -20,6 +20,7 @@ export const projects: readonly Project[] = [
         problem: "Quem opera vários tanques precisa acompanhar a qualidade da água e agir diante de mudanças, mesmo quando está longe dos equipamentos.",
         solution: "Na Noctua, desenvolvemos uma plataforma para a General System que acompanha variáveis como oxigênio dissolvido e temperatura, registra históricos e alertas e permite controlar aeradores e alimentadores.",
         contribution: "Atuei na arquitetura do sistema, no desenvolvimento de hardware e firmware e na integração da AWS com os painéis web.",
+        contributionSummary: "Atuei na integração entre os dispositivos de campo, a AWS e o painel web.",
         resultLabel: "Mais de 180 tanques monitorados",
         result: "A candidatura da Noctua ao Prêmio Inventum 2026 registrou mais de 180 tanques monitorados no Brasil pela solução.",
         decisions: [
@@ -41,6 +42,7 @@ export const projects: readonly Project[] = [
         problem: "Operators responsible for several ponds need to track water quality and respond to changes, even when they are away from the equipment.",
         solution: "At Noctua, we built a platform for General System that tracks variables such as dissolved oxygen and temperature, records readings and alerts, and provides remote control of aerators and feeders.",
         contribution: "I worked on system architecture, hardware and firmware development, and integrating AWS services with the web dashboards.",
+        contributionSummary: "I worked on integrating the field devices, AWS services and the web dashboard.",
         resultLabel: "More than 180 ponds monitored",
         result: "Noctua’s 2026 Inventum Award entry reported that the system monitored more than 180 ponds in Brazil.",
         decisions: [
@@ -76,6 +78,7 @@ export const projects: readonly Project[] = [
         problem: "O monitoramento elétrico do campus precisava reunir informações de diferentes pontos em um formato comum para consulta remota.",
         solution: "Construí um medidor trifásico para instalação em quadro elétrico, com instrumentação de tensão e corrente, processamento local, display e publicação por Wi-Fi.",
         contribution: "Como autor do TCC, integrei a instrumentação, o processamento embarcado e a representação das medições no protocolo. A integração reutilizou a biblioteca cliente do grupo de pesquisa e o servidor desenvolvido por Adriano Dall Pizzol Diaz.",
+        contributionSummary: "Integrei a medição trifásica à publicação de leituras via IEEE 2030.5.",
         resultLabel: "3 unidades instaladas · 26 leituras por medidor",
         result: "O TCC documenta três unidades nos blocos I, J e N do campus Pato Branco. Cada unidade disponibilizou 26 leituras no servidor, com intervalo nominal de 15 segundos.",
         decisions: [
@@ -98,6 +101,7 @@ export const projects: readonly Project[] = [
         problem: "Campus electrical monitoring needed a common format for collecting and remotely viewing data from several locations.",
         solution: "I built a three-phase meter for electrical panels, with voltage and current instrumentation, local processing, a display and Wi-Fi publishing.",
         contribution: "As the capstone author, I integrated the instrumentation, embedded processing and protocol representation of the readings. The integration built on the research group’s client library and the server developed by Adriano Dall Pizzol Diaz.",
+        contributionSummary: "I integrated three-phase metering with IEEE 2030.5 publishing.",
         resultLabel: "3 field units · 26 readings per meter",
         result: "The capstone documents three units installed in buildings I, J and N on the Pato Branco campus. Each made 26 readings available on the server at a nominal 15-second interval.",
         decisions: [

@@ -1,18 +1,17 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { journey } from "@/data/journey";
 import { milestoneTypeNames, type Locale } from "@/data/portfolio";
 import { projects } from "@/data/projects";
 import {
-  catalogPaths, copy, findProject, formatPeriod, homePaths, milestoneHref, milestonesForProject, pageMetadata, projectPaths, projectsForMilestone,
+  catalogPaths, copy, findProject, formatPeriod, homePaths, milestonesForProject, pageMetadata, projectPaths,
 } from "@/data/site";
+import { AboutSection } from "./AboutSection";
 import { AreaIcon } from "./AreaIcon";
 import { FlowDiagram } from "./FlowDiagram";
-import { Journey } from "./Journey";
 import { ProjectCard } from "./ProjectCard";
-import { JourneyLink, SiteFrame } from "./SiteFrame";
+import { SiteFrame } from "./SiteFrame";
 
 export function HomePage({ locale }: { locale: Locale }) {
   const t = copy[locale];
@@ -21,11 +20,6 @@ export function HomePage({ locale }: { locale: Locale }) {
     { area: "firmware", title: t.firmware, caption: t.firmwareDetail },
     { area: "cloud", title: t.cloudWeb, caption: t.cloudWebDetail },
   ] as const;
-  const entries = journey.map((item) => ({
-    ...item,
-    projects: projectsForMilestone(item.id).map((project) => ({ title: project.copy[locale].title, href: projectPaths(project)[locale] })),
-  }));
-
   return (
     <SiteFrame locale={locale} paths={homePaths}>
       <section className="hero shell" aria-labelledby="hero-title">
@@ -33,8 +27,8 @@ export function HomePage({ locale }: { locale: Locale }) {
           <h1 id="hero-title">{t.hero} <span>{t.heroAccent}</span></h1>
           <p>{t.intro}</p>
           <div className="hero-actions">
-            <JourneyLink locale={locale} />
-            <Link className="button button-secondary" href={catalogPaths[locale]}>{t.seeProjects} <ArrowUpRight size={18} aria-hidden="true" /></Link>
+            <Link className="button button-primary" href={catalogPaths[locale]}>{t.seeProjects} <ArrowUpRight size={18} aria-hidden="true" /></Link>
+            <a className="button button-secondary" href="#sobre">{t.meetMe} <ArrowDown size={18} aria-hidden="true" /></a>
           </div>
         </div>
         <div className="hero-system">
@@ -49,16 +43,16 @@ export function HomePage({ locale }: { locale: Locale }) {
           </ol>
         </div>
       </section>
-      <Journey entries={entries} locale={locale} />
       <section className="shell section featured-section" aria-labelledby="featured-title">
         <div className="section-head">
           <h2 id="featured-title">{t.featured}</h2>
           <Link className="text-link" href={catalogPaths[locale]}>{t.viewCatalog} <ArrowUpRight size={18} aria-hidden="true" /></Link>
         </div>
         <div className="project-grid featured-grid">
-          {projects.filter((project) => project.featured).map((project) => <ProjectCard project={project} locale={locale} key={project.id} />)}
+          {projects.filter((project) => project.featured).map((project) => <ProjectCard project={project} locale={locale} featured key={project.id} />)}
         </div>
       </section>
+      <AboutSection locale={locale} />
     </SiteFrame>
   );
 }
@@ -155,15 +149,14 @@ export async function ProjectPage({ locale, params }: { locale: Locale; params: 
           ) : null}
         </div>
         {milestones.length > 0 && (
-          <section className="project-section project-journey" aria-labelledby="project-journey">
-            <h2 id="project-journey">{t.projectJourney}</h2>
-            <ul>
+          <section className="project-section" aria-labelledby="project-context">
+            <h2 id="project-context">{t.projectContext}</h2>
+            <ul className="decision-grid">
               {milestones.map((milestone) => (
-                <li key={milestone.id}>
-                  <a href={milestoneHref(locale, milestone.id)}>
-                    <span><span className="overline">{milestoneTypeNames[locale][milestone.type]} · {formatPeriod(milestone, locale)}</span><strong>{milestone.copy[locale].title}</strong></span>
-                    <ArrowRight size={20} aria-hidden="true" />
-                  </a>
+                <li className="decision" key={milestone.id}>
+                  <span className="overline context-period">{milestoneTypeNames[locale][milestone.type]} · {formatPeriod(milestone, locale)}</span>
+                  <h3>{milestone.copy[locale].title}</h3>
+                  <p>{milestone.copy[locale].context}</p>
                 </li>
               ))}
             </ul>

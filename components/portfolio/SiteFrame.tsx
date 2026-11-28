@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ArrowDown, ArrowDownToLine, ArrowUp, ArrowUpRight, Globe2, Mail } from "lucide-react";
+import { ArrowDownToLine, ArrowUp, ArrowUpRight, Globe2, Mail } from "lucide-react";
 import Link from "next/link";
 import type { Locale, Localized } from "@/data/portfolio";
 import { profile } from "@/data/profile";
@@ -22,8 +22,8 @@ export function SiteFrame({ children, locale, paths }: { children: ReactNode; lo
             <span>Luiz Kramer</span>
           </Link>
           <nav className="main-nav" aria-label={t.navigation}>
-            <a href={`${homePaths[locale]}#jornada`}>{t.journey}</a>
             <Link href={catalogPaths[locale]}>{t.projects}</Link>
+            <a href={`${homePaths[locale]}#sobre`}>{t.about}</a>
             <a href={`${homePaths[locale]}#contato`}>{t.contact}</a>
           </nav>
           <a className="language" href={paths[other]} lang={htmlLanguages[other]} hrefLang={htmlLanguages[other]} aria-label={t.switchLanguage}>
@@ -53,8 +53,4 @@ export function SiteFrame({ children, locale, paths }: { children: ReactNode; lo
       </footer>
     </>
   );
-}
-
-export function JourneyLink({ locale }: { locale: Locale }) {
-  return <a className="button button-primary" href="#jornada">{copy[locale].exploreJourney} <ArrowDown size={18} aria-hidden="true" /></a>;
 }

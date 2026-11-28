@@ -26,11 +26,14 @@ export type ProjectCopy = {
   problem: string;
   solution: string;
   contribution: string;
+  contributionSummary?: string;
   result: string;
   resultLabel: string;
   decisions: { title: string; text: string }[];
   diagram?: { steps: DiagramStep[]; note?: string };
 };
+
+type ProjectImage = { src: string; width: number; height: number; alt: Localized<string> };
 
 export type Project = {
   id: string;
@@ -40,7 +43,8 @@ export type Project = {
   areas: Area[];
   featured?: boolean;
   links?: { href: string; label: Localized<string> }[];
-  images?: { src: string; width: number; height: number; alt: Localized<string>; caption?: Localized<string> }[];
+  cover?: ProjectImage;
+  images?: (ProjectImage & { caption?: Localized<string> })[];
   copy: Localized<ProjectCopy>;
 };
 

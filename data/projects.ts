@@ -30,6 +30,11 @@ const roboticsClassPhoto = {
   alt: { pt: "Luiz Kramer ministrando uma aula de robótica ao lado de uma projeção", en: "Luiz Kramer teaching a robotics class beside a projected screen" },
 };
 
+const ledCubePhoto = {
+  src: "/projects/cubo-led/cubo-robotnik-perspectiva.webp", width: 1600, height: 1148,
+  alt: { pt: "Cubo de LEDs vermelhos visto em perspectiva, sobre uma base preta com display", en: "Angled view of the red LED cube on a black base with a display" },
+};
+
 export const projects: readonly Project[] = [
   {
     id: "piscicultura",
@@ -558,6 +563,65 @@ export const projects: readonly Project[] = [
             { area: "data", label: "Internal Combustion Monitor", detail: "ICM documents a USB serial reader for IC-HDP/1 in JSON Lines. It also accepts simulated data, plots cycles and records sessions in SQLite.", tech: "Python · Dear PyGui · SQLite", connection: "USB · differing formats" },
           ], note: "The bench demonstration integrated the phenolic-board prototype with the monitor. The firmware and ICM repositories document different USB formats, binary frames and JSON Lines respectively. Compatibility between those specific revisions is still to be confirmed."
         },
+      },
+    },
+  },
+  {
+    id: "cubo-led",
+    group: "university",
+    period: "2023",
+    slug: { pt: "cubo-led-8x8x8", en: "8x8x8-led-cube" },
+    cover: { ...ledCubePhoto, objectPosition: "center 40%" },
+    milestones: ["robotnik"],
+    areas: ["hardware"],
+    technologies: ["Arduino Mega", "74HC595", "ULN2803"],
+    links: [
+      { href: "https://sites.google.com/view/projeto-robotnik/projetos/cubo-8x8x8", label: { pt: "Página do cubo na Robotnik", en: "LED cube on the Robotnik website" } },
+      { href: "https://github.com/DAINF-PB-Robotnik/Cube-8x8x8", label: { pt: "Repositório da equipe no GitHub", en: "Team repository on GitHub" } },
+    ],
+    images: [
+      {
+        ...ledCubePhoto,
+        caption: { pt: "Vista em perspectiva do cubo montado. Foto da Robotnik.", en: "Angled view of the assembled cube. Photo by Robotnik." },
+      },
+      {
+        src: "/projects/cubo-led/cubo-robotnik-frente.webp", width: 1600, height: 1286,
+        alt: { pt: "Vista frontal do cubo de LED, com display e seletor na base", en: "Front view of the LED cube, with a display and selector knob on the base" },
+        caption: { pt: "Vista frontal do cubo montado. Foto da Robotnik.", en: "Front view of the assembled cube. Photo by Robotnik." },
+      },
+      {
+        src: "/projects/cubo-led/placa-frente.jpeg", width: 720, height: 1280,
+        alt: { pt: "Frente da placa preta do cubo de LED, com as marcações dos componentes e da matriz", en: "Front of the black LED cube board, showing component and matrix markings" },
+        caption: { pt: "Frente da placa fabricada, antes da montagem dos componentes.", en: "Front of the fabricated board before component assembly." },
+      },
+      {
+        src: "/projects/cubo-led/placa-verso.jpeg", width: 720, height: 1280,
+        alt: { pt: "Verso da placa do cubo de LED, com os furos de conexão da matriz e dos componentes", en: "Back of the LED cube board, showing through-holes for the matrix and components" },
+        caption: { pt: "Verso da placa fabricada.", en: "Back of the fabricated board." },
+      },
+    ],
+    copy: {
+      pt: {
+        title: "Cubo de LED 8×8×8",
+        category: "Extensão universitária · Robotnik",
+        summary: "Placa de circuito impresso para o cubo de 512 LEDs do projeto de extensão Robotnik, da UTFPR Pato Branco.",
+        problem: "A equipe Robotnik queria demonstrar como a eletrônica e a programação podem gerar padrões de luz tridimensionais.",
+        solution: "O Arduino Mega controla as animações. Na placa, oito registradores de deslocamento 74HC595 acionam as 64 colunas, e um ULN2803 seleciona uma das oito camadas por vez. Essa multiplexação permite acender cada um dos 512 LEDs individualmente.",
+        contribution: "Minha contribuição foi projetar a placa de circuito impresso (PCI) do cubo. Foi a primeira placa que projetei.",
+        resultLabel: "Placa de circuito impresso fabricada",
+        result: "A PCI foi fabricada, e a Robotnik documentou o cubo montado em 2023.",
+        decisions: [],
+      },
+      en: {
+        title: "8×8×8 LED cube",
+        category: "University outreach · Robotnik",
+        summary: "Printed circuit board for the 512-LED cube built by Robotnik, an outreach project at UTFPR’s Pato Branco campus.",
+        problem: "The Robotnik team wanted to demonstrate how electronics and programming can create three-dimensional light patterns.",
+        solution: "An Arduino Mega controls the animations. On the board, eight 74HC595 shift registers drive the 64 columns, and a ULN2803 switches one of the eight layers at a time. Multiplexing lets the circuit light each of the 512 LEDs individually.",
+        contribution: "My contribution was designing the cube’s printed circuit board (PCB). It was the first board I designed.",
+        resultLabel: "Printed circuit board fabricated",
+        result: "The PCB was fabricated, and Robotnik documented the assembled cube in 2023.",
+        decisions: [],
       },
     },
   },

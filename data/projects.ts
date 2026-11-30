@@ -35,6 +35,16 @@ const ledCubePhoto = {
   alt: { pt: "Cubo de LEDs vermelhos visto em perspectiva, sobre uma base preta com display", en: "Angled view of the red LED cube on a black base with a display" },
 };
 
+const benaledInterface = {
+  src: "/projects/benaled/interface-desenho.jpeg", width: 1132, height: 782,
+  alt: { pt: "Interface de desenho do BenaLed com uma banana e um rosto sorridente na grade de pixels", en: "BenaLed drawing interface with a banana and a smiling face on the pixel grid" },
+};
+
+const irrigationControllerPhoto = {
+  src: "/projects/sistema-irrigacao/controlador-interno.jpeg", width: 1048, height: 1280,
+  alt: { pt: "NodeMCU e módulo de oito relés montados no gabinete azul do controlador de irrigação", en: "NodeMCU and eight-channel relay module mounted inside the blue irrigation controller enclosure" },
+};
+
 export const projects: readonly Project[] = [
   {
     id: "piscicultura",
@@ -567,6 +577,72 @@ export const projects: readonly Project[] = [
     },
   },
   {
+    id: "benaled",
+    group: "university",
+    period: "2026",
+    slug: { pt: "benaled", en: "benaled" },
+    cover: benaledInterface,
+    milestones: ["utfpr"],
+    areas: ["hardware", "firmware", "web"],
+    technologies: ["ESP32-S3", "ESP-IDF", "WebSocket", "RMT", "WS2812B", "74HC245"],
+    images: [
+      {
+        ...benaledInterface,
+        caption: { pt: "Interface web para desenhar na grade que corresponde aos pixels do painel.", en: "Web interface for drawing on the grid that maps to the panel’s pixels." },
+      },
+      {
+        src: "/projects/benaled/painel-demonstracao.jpeg", width: 899, height: 1599,
+        alt: { pt: "Protótipo do BenaLed exibindo uma figura clara em uma bancada de demonstração", en: "BenaLed prototype displaying a bright pixel graphic on a demonstration table" },
+        caption: { pt: "Painel em funcionamento em uma bancada de demonstração.", en: "The panel running on a demonstration table." },
+      },
+      {
+        src: "/projects/benaled/painel-escudo.jpeg", width: 900, height: 1600,
+        alt: { pt: "Painel de LED BenaLed exibindo o escudo do São Paulo Futebol Clube", en: "BenaLed LED panel displaying the São Paulo FC crest" },
+        caption: { pt: "Exemplo de imagem colorida exibida no protótipo.", en: "Example of a color image displayed on the prototype." },
+      },
+    ],
+    copy: {
+      pt: {
+        title: "BenaLed · Painel de LED interativo",
+        category: "Projeto universitário · Oficina de Integração",
+        summary: "Painel RGB endereçável de 32 × 32 pixels que reproduz desenhos e imagens enviados pelo navegador em tempo real.",
+        problem: "Como transformar quatro módulos de LED em uma superfície única de desenho que possa ser usada pelo navegador em uma rede local?",
+        solution: "A equipe montou o painel com quatro módulos WS2812B de 16 × 16. O ESP32-S3 cria a rede Wi-Fi, hospeda a interface web e atualiza os 1.024 pixels conforme recebe os quadros.",
+        contribution: "Atuei principalmente no firmware do ESP32-S3. Trabalhei na comunicação WebSocket para receber os quadros da interface e no uso do periférico RMT para transmitir os dados aos LEDs. Também projetei o circuito com 74HC245 para adaptar o sinal de dados de 3,3 V para 5 V.",
+        origin: "Desenvolvemos o BenaLed na Oficina de Integração da UTFPR Pato Branco, sob orientação de Gustavo Weber Denardin. A equipe também contou com Gladson Andrade dos Santos, Leonardo Brunno Sink Lopes e Matheus Augusto de Paula Oliveira.",
+        resultLabel: "Protótipo de 1.024 pixels validado em operação",
+        result: "Nos testes funcionais, o protótipo recebeu quadros do navegador e os exibiu no painel montado, com cada pixel na posição correspondente à grade de desenho.",
+        decisions: [],
+        diagram: {
+          steps: [
+            { area: "web", label: "Navegador", detail: "A interface usa a mesma grade de 32 × 32 do painel. Imagens, GIFs e vídeos são redimensionados no navegador antes do envio.", tech: "Interface web · Quadros RGB888" },
+            { area: "firmware", label: "ESP32-S3", detail: "O firmware recebe quadros binários de 3.072 bytes, coloca-os em fila e remapeia as coordenadas para a ordem física dos quatro módulos. O RMT gera os pulsos de dados com suporte a DMA.", tech: "WebSocket · RMT · DMA", connection: "Quadros binários via WebSocket" },
+            { area: "hardware", label: "Painel RGB", detail: "O sinal passa pelo 74HC245 antes de entrar no primeiro módulo. Os quatro módulos WS2812B recebem os dados em cascata.", tech: "74HC245 · WS2812B", connection: "Sinal serial de 3,3 V para 5 V" },
+          ],
+        },
+      },
+      en: {
+        title: "BenaLed · Interactive LED panel",
+        category: "University project · Integration Workshop",
+        summary: "A 32 × 32 addressable RGB panel that displays drawings and images sent from a browser in real time.",
+        problem: "How could we turn four LED modules into a single drawing surface that people could use from a browser over a local network?",
+        solution: "The team assembled the panel from four 16 × 16 WS2812B modules. The ESP32-S3 creates the Wi-Fi network, hosts the web interface and updates all 1,024 pixels as frames arrive.",
+        contribution: "I focused on the ESP32-S3 firmware. I worked on WebSocket communication to receive frames from the interface and used the RMT peripheral to transmit data to the LEDs. I also designed the 74HC245 circuit to shift the data signal from 3.3 V to 5 V.",
+        origin: "We built BenaLed during the Integration Workshop at UTFPR’s Pato Branco campus, under the supervision of Gustavo Weber Denardin. My teammates were Gladson Andrade dos Santos, Leonardo Brunno Sink Lopes and Matheus Augusto de Paula Oliveira.",
+        resultLabel: "1,024-pixel prototype validated in operation",
+        result: "In functional tests, the prototype received frames from the browser and displayed them on the assembled panel, with each pixel mapped to its position on the drawing grid.",
+        decisions: [],
+        diagram: {
+          steps: [
+            { area: "web", label: "Browser", detail: "The interface uses the same 32 × 32 grid as the panel. The browser resizes images, GIFs and videos before sending them.", tech: "Web interface · RGB888 frames" },
+            { area: "firmware", label: "ESP32-S3", detail: "The firmware receives 3,072-byte binary frames, queues them and remaps their coordinates to the physical order of the four modules. The RMT peripheral generates the data pulses with DMA support.", tech: "WebSocket · RMT · DMA", connection: "Binary frames over WebSocket" },
+            { area: "hardware", label: "RGB panel", detail: "The signal goes through the 74HC245 before entering the first module. All four WS2812B modules receive the data in a daisy chain.", tech: "74HC245 · WS2812B", connection: "3.3 V to 5 V serial signal" },
+          ],
+        },
+      },
+    },
+  },
+  {
     id: "cubo-led",
     group: "university",
     period: "2023",
@@ -622,6 +698,81 @@ export const projects: readonly Project[] = [
         resultLabel: "Printed circuit board fabricated",
         result: "The PCB was fabricated, and Robotnik documented the assembled cube in 2023.",
         decisions: [],
+      },
+    },
+  },
+  {
+    id: "sistema-irrigacao",
+    group: "university",
+    period: "2021",
+    slug: { pt: "sistema-irrigacao-iot", en: "iot-irrigation-system" },
+    cover: irrigationControllerPhoto,
+    milestones: ["utfpr"],
+    areas: ["hardware", "firmware", "cloud"],
+    technologies: ["NodeMCU ESP8266", "Arduino IoT Cloud", "Wi-Fi", "Solid Edge"],
+    links: [
+      { href: "https://eventos.utfpr.edu.br/sei/sei2021/paper/viewFile/7802/4089", label: { pt: "Artigo publicado no SEI-SICITE 2021", en: "Paper published at SEI-SICITE 2021" } },
+      { href: "https://github.com/LuizKramer/SistemaIrrigacao", label: { pt: "Código e documentação no GitHub", en: "Source code and documentation on GitHub" } },
+    ],
+    images: [
+      {
+        ...irrigationControllerPhoto,
+        caption: { pt: "NodeMCU e módulo de relés no gabinete impresso em 3D.", en: "NodeMCU and relay module inside the 3D-printed enclosure." },
+      },
+      {
+        src: "/projects/sistema-irrigacao/controlador-instalado.jpeg", width: 777, height: 1600,
+        alt: { pt: "Gabinete azul do circuito de irrigação instalado na parede", en: "Blue irrigation controller enclosure mounted on a wall" },
+        caption: { pt: "Gabinete do controlador instalado no local.", en: "Controller enclosure mounted on site." },
+      },
+      {
+        src: "/projects/sistema-irrigacao/valvula-instalada.jpeg", width: 777, height: 1600,
+        alt: { pt: "Válvula solenoide instalada entre dois trechos da tubulação de PVC", en: "Solenoid valve installed between two sections of PVC piping" },
+        caption: { pt: "Válvula solenoide na tubulação de um dos setores.", en: "Solenoid valve on the pipe serving one irrigation zone." },
+      },
+      {
+        src: "/projects/sistema-irrigacao/valvula-protecao-pvc.jpeg", width: 777, height: 1600,
+        alt: { pt: "Válvula solenoide vista por cima, dentro de um tubo de PVC de proteção", en: "Solenoid valve viewed from above inside a protective PVC sleeve" },
+        caption: { pt: "Proteção de PVC ao redor de uma das válvulas.", en: "Protective PVC sleeve around one of the valves." },
+      },
+    ],
+    copy: {
+      pt: {
+        title: "Sistema de irrigação por gotejamento com IoT",
+        category: "Extensão universitária · Automação agrícola",
+        summary: "Protótipo de código aberto para irrigar hortas por setor, com acionamento pelo celular e início automático em horário programado.",
+        problem: "A horta precisava de irrigação diária. Como os setores tinham áreas diferentes, a água precisava ser distribuída por tempos distintos em cada um.",
+        solution: "Dividimos a horta em três setores com fitas de gotejo. Um NodeMCU aciona as válvulas solenoides e a bomba por meio de relés. O ciclo pode começar pelo aplicativo ou em um horário definido no firmware.",
+        contribution: "Trabalhei no firmware do NodeMCU e documentei a montagem no repositório. Sou o primeiro autor do artigo que descreve o desenvolvimento e a instalação do protótipo.",
+        origin: "O trabalho recebeu apoio de uma bolsa de extensão da UTFPR Pato Branco e foi publicado no SEI-SICITE 2021.",
+        resultLabel: "Protótipo instalado em 18 canteiros",
+        result: "O protótipo foi instalado em uma horta de 200 m² em Guarapuava (PR), com 18 canteiros distribuídos em três setores. As válvulas permitiram controlar separadamente o tempo de irrigação de cada setor.",
+        decisions: [],
+        diagram: {
+          steps: [
+            { area: "cloud", label: "Aplicativo", detail: "O painel no celular permite acionar a bomba ou iniciar o ciclo de irrigação. Também mostra a umidade do ar.", tech: "Arduino IoT Cloud" },
+            { area: "firmware", label: "Controlador", detail: "O NodeMCU recebe os comandos pela internet e também inicia o ciclo no horário programado. Durante a irrigação, encerra o fluxo em cada setor no tempo definido para ele.", tech: "NodeMCU ESP8266 · Relés", connection: "Comandos pela internet" },
+            { area: "hardware", label: "Canteiros", detail: "Uma válvula solenoide controla a passagem de água para as fitas de gotejo de cada setor.", tech: "Válvulas solenoides · Fitas de gotejo", connection: "Acionamento por setor" },
+          ],
+        },
+      },
+      en: {
+        title: "IoT drip irrigation system",
+        category: "University outreach · Agricultural automation",
+        summary: "An open-source prototype for irrigating gardens by zone, with mobile control and a scheduled start.",
+        problem: "The garden needed daily watering. Its zones differed in size, so each needed a different watering duration.",
+        solution: "We divided the garden into three zones with drip tape. A NodeMCU controls the solenoid valves and pump through relays. The cycle can start from the mobile app or at a time set in the firmware.",
+        contribution: "I worked on the NodeMCU firmware and documented the build in the repository. I’m the first author of the paper describing the prototype’s development and installation.",
+        origin: "The work was supported by an outreach scholarship from UTFPR’s Pato Branco campus and published at SEI-SICITE 2021.",
+        resultLabel: "Prototype installed across 18 garden beds",
+        result: "We installed the prototype in a 200 m² garden in Guarapuava, Brazil, with 18 beds across three zones. The valves made it possible to control watering duration separately for each zone.",
+        decisions: [],
+        diagram: {
+          steps: [
+            { area: "cloud", label: "Mobile app", detail: "The mobile dashboard lets users turn on the pump or start an irrigation cycle. It also displays air humidity.", tech: "Arduino IoT Cloud" },
+            { area: "firmware", label: "Controller", detail: "The NodeMCU receives commands over the internet and also starts the cycle at the scheduled time. During the cycle, it stops watering each zone after its configured duration.", tech: "NodeMCU ESP8266 · Relays", connection: "Commands over the internet" },
+            { area: "hardware", label: "Garden beds", detail: "A solenoid valve controls the water flow to the drip tape in each zone.", tech: "Solenoid valves · Drip tape", connection: "Zone control" },
+          ],
+        },
       },
     },
   },
